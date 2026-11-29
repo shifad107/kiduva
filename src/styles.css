@@ -1033,3 +1033,16 @@ body{background:var(--k-cream)}
   display:block;right:-3px;bottom:1px;width:clamp(103px,29vw,145px);
  }
 }
+
+
+/* 20-outfit under-₹500 collection — preview imagery and pricing */
+.kiduva-demo-label{
+ display:block;width:max-content;max-width:100%;margin:5px 0 10px;
+ color:#8c5976;font-size:10px;font-weight:800;line-height:1.35;
+}
+.product-card .product-sprite,
+.kiduva-detail-page .product-modal-photo .product-sprite,
+.product-modal .product-sprite{
+ background-repeat:no-repeat;
+ image-rendering:auto;
+}
