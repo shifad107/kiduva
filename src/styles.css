@@ -1090,3 +1090,34 @@ body{background:var(--k-cream)}
   aspect-ratio:auto!important;
  }
 }
+
+
+/* Wider shop gallery: fill desktop screens instead of leaving a large blank right margin. */
+.kiduva-inner-page.kiduva-catalog-page{
+ width:min(1800px,100%)!important;
+ max-width:none!important;
+ margin-inline:auto!important;
+ padding-inline:clamp(18px,3vw,60px)!important;
+}
+.kiduva-catalog-page .kiduva-shop-grid{
+ width:100%;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:clamp(13px,1.4vw,24px);
+}
+@media(min-width:1500px){
+ .kiduva-catalog-page .kiduva-shop-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:1950px){
+ .kiduva-catalog-page .kiduva-shop-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(min-width:760px) and (max-width:1100px){
+ .kiduva-catalog-page .kiduva-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:480px) and (max-width:759px){
+ .kiduva-catalog-page .kiduva-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:479px){
+ .kiduva-catalog-page .kiduva-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kiduva-inner-page.kiduva-catalog-page{padding-inline:12px!important}
+}
