@@ -112,8 +112,24 @@ const productCard=(p:Product)=><article className="product-card" key={p.id}><div
 const [pandasLoaded,setPandasLoaded]=useState(false);
 useEffect(()=>{const art=new window.Image();art.onload=()=>setPandasLoaded(true);art.onerror=()=>setPandasLoaded(false);art.src='/kiduva-pandas.webp';},[]);
 useEffect(()=>{
- const labels:{[key:string]:string}={home:'Little Joys, Lovely Styles',shop:category==='All'?'Shop All':category,collections:'Shop by Collection',product:chosen?.name||'Product Details',about:'About Us',contact:'Contact Us',cart:'Your Shopping Cart',account:'My Account',admin:'Owner Studio'};
- document.title=(labels[page]||'KIDUVA')+' | KIDUVA.IN';
+ const labels:Record<string,string>={home:'Baby & Kids Clothing | Little Styles. Big Smiles.',shop:category==='All'?'Shop Baby & Kids Clothing':category,collections:'Baby Clothing Collections',product:chosen?.name||'Product Details',about:'About Us',contact:'Contact Us',cart:'Your Shopping Cart',account:'My Account',admin:'Owner Studio'};
+ const descriptions:Record<string,string>={home:'Explore KIDUVA.IN baby rompers, frocks, newborn sets and nightwear. Discover lovely styles for your little ones.',shop:category==='All'?'Explore baby and kids clothing collections at KIDUVA.IN.':'Discover '+category.toLowerCase()+' in the KIDUVA.IN collection.',collections:'Browse baby rompers, frocks, newborn sets and nightwear collections.',about:'Learn about KIDUVA.IN and our cheerful baby and kidswear shopping experience.',contact:'Find information about upcoming KIDUVA.IN customer support.',product:chosen?'Explore '+chosen.name+' in the KIDUVA collection preview.':'Explore the KIDUVA collection.'};
+ document.title=page==='home'?'KIDUVA.IN – '+labels.home:(labels[page]||'KIDUVA')+' | KIDUVA.IN';
+ const meta=(attribute:string,key:string,value:string)=>{
+   let el=document.head.querySelector<HTMLMetaElement>('meta['+attribute+'="'+key+'"]');
+   if(!el){el=document.createElement('meta');el.setAttribute(attribute,key);document.head.appendChild(el);}
+   el.content=value;
+ };
+ const description=descriptions[page]||'KIDUVA.IN – Little Styles. Big Smiles.';
+ meta('name','description',description);
+ meta('property','og:title',document.title);
+ meta('property','og:description',description);
+ const url='https://www.kiduva.in'+window.location.pathname;
+ meta('property','og:url',url);
+ let canonical=document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+ if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}
+ canonical.href=url;
+ meta('name','robots',['admin','cart','account','product'].includes(page)?'noindex, follow':'index, follow');
 },[page,category,chosen]);
 const pandaNames=['Girl shopping panda','Girl peek-a-boo panda','Girl heart panda','Girl sleepy panda','Girl waving panda','Boy shopping panda','Boy peek-a-boo panda','Boy heart panda','Boy sleepy panda','Boy waving panda'];
 const pandaSticker=(index:number,extraClass='')=>pandasLoaded?<span className={`kiduva-panda kiduva-panda-${index} ${extraClass}`} role="img" aria-label={pandaNames[index]} key={index}><span className="panda-fallback" aria-hidden="true">🐼</span><span className="panda-sprite" aria-hidden="true" style={{backgroundPosition:`${(index%5)*25}% ${index<5?0:100}%`}}/></span>:null;
