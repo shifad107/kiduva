@@ -1046,3 +1046,47 @@ body{background:var(--k-cream)}
  background-repeat:no-repeat;
  image-rendering:auto;
 }
+
+
+/* Full-outfit preview crop: 20 images in a 5-column × 4-row contact sheet.
+   Older 540% auto declarations were scaling each product far beyond its tile. */
+.product-card .product-sprite[style*="kiduva-twenty-outfits.webp"],
+.product-modal-photo .product-sprite[style*="kiduva-twenty-outfits.webp"],
+.category-photo-sprite[style*="kiduva-twenty-outfits.webp"],
+.kiduva-flying-product .product-sprite[style*="kiduva-twenty-outfits.webp"]{
+ background-size:500% 400%!important;
+ background-repeat:no-repeat!important;
+}
+.product-card:has(.product-sprite[style*="kiduva-twenty-outfits.webp"]) .product-image,
+.collection-product-grid .product-card:has(.product-sprite[style*="kiduva-twenty-outfits.webp"]) .product-image{
+ aspect-ratio:3 / 5!important;
+ height:auto!important;
+ background:#f9f3f5;
+}
+.product-modal-photo:has(.product-sprite[style*="kiduva-twenty-outfits.webp"]){
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ background:#fff8fb!important;
+ overflow:hidden!important;
+}
+.product-modal-photo .product-sprite[style*="kiduva-twenty-outfits.webp"]{
+ display:block!important;
+ flex:0 0 auto!important;
+ height:100%!important;
+ width:auto!important;
+ max-width:100%!important;
+ aspect-ratio:3 / 5!important;
+ background-color:transparent!important;
+}
+.kiduva-detail-page .product-modal-photo:has(.product-sprite[style*="kiduva-twenty-outfits.webp"]){
+ height:clamp(460px,65vw,690px)!important;
+ aspect-ratio:auto!important;
+}
+@media(max-width:760px){
+ .kiduva-detail-page .product-modal-photo:has(.product-sprite[style*="kiduva-twenty-outfits.webp"]){
+  height:min(115vw,600px)!important;
+  min-height:300px!important;
+  aspect-ratio:auto!important;
+ }
+}
