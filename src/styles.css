@@ -1121,3 +1121,47 @@ body{background:var(--k-cream)}
  .kiduva-catalog-page .kiduva-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .kiduva-inner-page.kiduva-catalog-page{padding-inline:12px!important}
 }
+
+
+/* KIDUVA footer-only logo polish.
+   A tidy, softly rounded white lockup prevents jagged transparent WebP
+   cutout edges from showing against the navy footer. */
+footer .footer-brand-lockup > .logo.light{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  background:#ffffff!important;
+  padding:8px 12px!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+  box-shadow:0 4px 16px rgba(4,23,52,.15)!important;
+  max-width:100%!important;
+}
+footer .footer-brand-lockup > .logo.light .official-logo{
+  display:block!important;
+  width:260px!important;
+  max-width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  image-rendering:auto!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  padding:0!important;
+  margin:0!important;
+  filter:none!important;
+  clip-path:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  transform:none!important;
+}
+@media(max-width:760px){
+  footer .footer-brand-lockup > .logo.light{
+    padding:7px 10px!important;
+    border-radius:16px!important;
+  }
+  footer .footer-brand-lockup > .logo.light .official-logo{
+    width:220px!important;
+  }
+}
