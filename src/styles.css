@@ -1229,3 +1229,115 @@ footer .footer-brand-lockup > .logo.light .official-logo{
  .kiduva-gender-overlay>span{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.kiduva-gender-banner{transition:none}}
+
+
+/* Consistent collection-section geometry: align banners and category tiles. */
+.categories-section{
+  box-sizing:border-box;
+}
+.categories-section > .section-title,
+.categories-section > .kiduva-gender-collections,
+.categories-section > .cats{
+  width:100%;
+  max-width:1480px;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box;
+}
+.categories-section > .section-title{
+  margin-bottom:24px!important;
+}
+.categories-section > .kiduva-gender-collections{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:20px!important;
+  margin-top:0!important;
+  margin-bottom:28px!important;
+  align-items:stretch;
+}
+.categories-section .kiduva-gender-banner{
+  display:block!important;
+  min-width:0;
+  width:100%;
+  height:auto!important;
+  aspect-ratio:2.8 / 1!important;
+  border-radius:22px!important;
+  box-sizing:border-box;
+  margin:0!important;
+}
+.categories-section .kiduva-gender-banner img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+.categories-section .kiduva-gender-overlay{
+  min-height:72px;
+  box-sizing:border-box;
+  justify-content:flex-end;
+  padding:12px 20px!important;
+}
+.categories-section > .cats{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:20px!important;
+}
+.categories-section .cats button{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%;
+  min-width:0;
+  height:100%;
+  padding:0 0 16px!important;
+  box-sizing:border-box!important;
+  text-align:left;
+  overflow:hidden;
+  border-radius:22px!important;
+}
+.categories-section .cats .category-photo-sprite{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1.48 / 1;
+  flex:0 0 auto;
+  background-color:#f8f5f5;
+  background-repeat:no-repeat;
+}
+.categories-section .cats button b{
+  margin-top:14px!important;
+  font-size:clamp(16px,1.4vw,20px);
+  line-height:1.2!important;
+}
+.categories-section .cats button small{
+  font-size:11px;
+  margin-top:6px!important;
+}
+@media(max-width:850px){
+  .categories-section > .cats{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px!important;
+  }
+  .categories-section > .kiduva-gender-collections{
+    gap:14px!important;
+  }
+}
+@media(max-width:650px){
+  .categories-section > .kiduva-gender-collections{
+    grid-template-columns:1fr!important;
+    gap:12px!important;
+    margin-bottom:18px!important;
+  }
+  .categories-section .kiduva-gender-banner{
+    aspect-ratio:2.65 / 1!important;
+    border-radius:17px!important;
+  }
+  .categories-section .kiduva-gender-overlay{
+    min-height:60px;
+    padding:9px 13px!important;
+  }
+  .categories-section > .cats{gap:12px!important}
+  .categories-section .cats button{border-radius:17px!important}
+  .categories-section .cats .category-photo-sprite{aspect-ratio:1.35 / 1}
+  .categories-section .cats button b{font-size:15px!important;margin-top:11px!important}
+  .categories-section .cats button small{font-size:10px!important}
+}
